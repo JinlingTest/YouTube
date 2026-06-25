@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Core Graphics Draft</title>
+  <style>
+    :root {
+      --ink: #15171a;
+      --muted: #5d6673;
+      --line: #d8dde5;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --green: #2f7d57;
+      --blue: #245f9f;
+      --amber: #b66b18;
+      --red: #a94a42;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    }
+
+    .page {
+      width: 1280px;
+      min-height: 720px;
+      margin: 0 auto 48px;
+      padding: 54px 64px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      page-break-after: always;
+    }
+
+    .title {
+      margin: 0 0 10px;
+      font-size: 44px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0 0 42px;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.45;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .box {
+      min-height: 440px;
+      padding: 34px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+    }
+
+    .box h2 {
+      margin: 0 0 28px;
+      font-size: 34px;
+      line-height: 1.2;
+    }
+
+    .box.control h2 {
+      color: var(--red);
+    }
+
+    .box.adaptive h2 {
+      color: var(--green);
+    }
+
+    .box ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .box li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin: 0 0 22px;
+      color: #28313d;
+      font-size: 26px;
+      line-height: 1.34;
+    }
+
+    .dot {
+      flex: 0 0 14px;
+      width: 14px;
+      height: 14px;
+      margin-top: 11px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .control .dot {
+      background: var(--red);
+    }
+
+    .adaptive .dot {
+      background: var(--green);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      align-items: center;
+      margin-top: 70px;
+    }
+
+    .step {
+      min-height: 150px;
+      padding: 26px 18px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 30px;
+      line-height: 1.25;
+      background: #fbfcfd;
+    }
+
+    .keyword {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .quad {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .quad .tile {
+      min-height: 190px;
+      padding: 28px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+    }
+
+    .tile h2 {
+      margin: 0 0 18px;
+      font-size: 32px;
+    }
+
+    .tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.4;
+    }
+
+    .footer-line {
+      margin-top: 42px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <h1 class="title">控制型系统 vs 适应型系统</h1>
+    <p class="subtitle">当变量变多，继续加规则可能不是答案。</p>
+    <div class="compare">
+      <div class="box control">
+        <h2>控制型系统</h2>
+        <ul>
+          <li><span class="dot"></span><span>提前写规则</span></li>
+          <li><span class="dot"></span><span>消灭所有扰动</span></li>
+          <li><span class="dot"></span><span>追求表面稳定</span></li>
+          <li><span class="dot"></span><span>规则越补越多</span></li>
+        </ul>
+      </div>
+      <div class="box adaptive">
+        <h2>适应型系统</h2>
+        <ul>
+          <li><span class="dot"></span><span>设定清晰边界</span></li>
+          <li><span class="dot"></span><span>允许有限扰动</span></li>
+          <li><span class="dot"></span><span>吸收真实反馈</span></li>
+          <li><span class="dot"></span><span>让系统自我迭代</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <h1 class="title">人工造林 vs 重野化</h1>
+    <p class="subtitle">一个直接制造结果，一个恢复关键过程。</p>
+    <div class="compare">
+      <div class="box control">
+        <h2>直接制造绿色</h2>
+        <ul>
+          <li><span class="dot"></span><span>可见 KPI：种了多少树</span></li>
+          <li><span class="dot"></span><span>依赖灌溉和维护</span></li>
+          <li><span class="dot"></span><span>可能忽视水土约束</span></li>
+          <li><span class="dot"></span><span>短期变绿，长期脆弱</span></li>
+        </ul>
+      </div>
+      <div class="box adaptive">
+        <h2>恢复生态过程</h2>
+        <ul>
+          <li><span class="dot"></span><span>恢复关键物种</span></li>
+          <li><span class="dot"></span><span>啃食、踩踏、迁徙、循环</span></li>
+          <li><span class="dot"></span><span>让反馈重新发生</span></li>
+          <li><span class="dot"></span><span>系统自己慢慢运转</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <h1 class="title">草坪治理：从禁止进入到分区开放</h1>
+    <p class="subtitle">管理扰动，不是放任破坏。</p>
+    <div class="compare">
+      <div class="box control">
+        <h2>只读草坪</h2>
+        <ul>
+          <li><span class="dot"></span><span>禁止踩踏</span></li>
+          <li><span class="dot"></span><span>维持视觉整洁</span></li>
+          <li><span class="dot"></span><span>公共使用价值低</span></li>
+          <li><span class="dot"></span><span>一旦被使用就像破坏</span></li>
+        </ul>
+      </div>
+      <div class="box adaptive">
+        <h2>可恢复草坪</h2>
+        <ul>
+          <li><span class="dot"></span><span>开放部分区域</span></li>
+          <li><span class="dot"></span><span>选择耐踩草种</span></li>
+          <li><span class="dot"></span><span>分区轮换休养</span></li>
+          <li><span class="dot"></span><span>把人流纳入系统</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <h1 class="title">AI Agent：不是写出智能，而是搭环境</h1>
+    <p class="subtitle">规则能处理简单任务，环境让能力可以行动。</p>
+    <div class="compare">
+      <div class="box control">
+        <h2>IF-ELSE Agent</h2>
+        <ul>
+          <li><span class="dot"></span><span>人工枚举路径</span></li>
+          <li><span class="dot"></span><span>Prompt chain 越补越长</span></li>
+          <li><span class="dot"></span><span>边界情况补不完</span></li>
+          <li><span class="dot"></span><span>流程本身变成技术债</span></li>
+        </ul>
+      </div>
+      <div class="box adaptive">
+        <h2>Model + Harness</h2>
+        <ul>
+          <li><span class="dot"></span><span>模型</span></li>
+          <li><span class="dot"></span><span>工具、记忆、上下文</span></li>
+          <li><span class="dot"></span><span>权限边界</span></li>
+          <li><span class="dot"></span><span>观察、行动、反馈</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <h1 class="title">智能驾驶：规则枚举 vs 数据学习</h1>
+    <p class="subtitle">真实道路的长尾场景，很难被人工规则穷举。</p>
+    <div class="compare">
+      <div class="box control">
+        <h2>规则枚举</h2>
+        <ul>
+          <li><span class="dot"></span><span>红灯停车，前车减速</span></li>
+          <li><span class="dot"></span><span>遇到新场景再补规则</span></li>
+          <li><span class="dot"></span><span>施工、雨天、异形路口</span></li>
+          <li><span class="dot"></span><span>长尾问题持续出现</span></li>
+        </ul>
+      </div>
+      <div class="box adaptive">
+        <h2>数据学习</h2>
+        <ul>
+          <li><span class="dot"></span><span>从真实场景学习</span></li>
+          <li><span class="dot"></span><span>理解复杂关系</span></li>
+          <li><span class="dot"></span><span>保留安全边界</span></li>
+          <li><span class="dot"></span><span>持续验证和迭代</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <h1 class="title">复杂系统真正需要什么？</h1>
+    <p class="subtitle">不是更多控制，而是让系统能够恢复和迭代。</p>
+    <div class="flow">
+      <div class="step"><span class="keyword">条件</span><br>关键变量回到系统</div>
+      <div class="step"><span class="keyword">边界</span><br>知道哪里不能放任</div>
+      <div class="step"><span class="keyword">反馈</span><br>真实世界进入系统</div>
+      <div class="step"><span class="keyword">迭代</span><br>系统自己长出来</div>
+    </div>
+    <p class="footer-line">问题不是“管还是不管”，而是：你在控制表面，还是在培养恢复能力？</p>
+  </section>
+
+  <section class="page">
+    <h1 class="title">四个看似无关的现象</h1>
+    <p class="subtitle">背后可能都在回答同一个系统问题。</p>
+    <div class="quad">
+      <div class="tile">
+        <h2>普氏野马</h2>
+        <p>恢复关键物种，让生态过程重新发生。</p>
+      </div>
+      <div class="tile">
+        <h2>城市草坪</h2>
+        <p>从禁止扰动，转向管理扰动。</p>
+      </div>
+      <div class="tile">
+        <h2>AI Agent</h2>
+        <p>不是写死流程，而是搭建行动环境。</p>
+      </div>
+      <div class="tile">
+        <h2>FSD</h2>
+        <p>真实道路无法被人工规则完全穷举。</p>
+      </div>
+    </div>
+    <p class="footer-line">当世界复杂到无法穷举时，我们该继续加规则，还是重新思考系统本身？</p>
+  </section>
+</body>
+</html>
