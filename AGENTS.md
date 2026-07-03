@@ -19,3 +19,6 @@
 ## 工作习惯
 - 将失败的方法保存到项目记忆中，避免重复犯错。
 - 在编写代码之前始终确认计划。
+- 重要任务开始时，先读取以下文件：
+  - `H:\notebook-obsidian\第二大脑\Codex记忆\AGENTS.md`
+  - `H:\notebook-obsidian\第二大脑\Codex记忆\INDEX.md`
